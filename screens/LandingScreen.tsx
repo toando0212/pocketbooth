@@ -21,6 +21,7 @@ export default function LandingScreen() {
   const [blobFloat] = useState(new Animated.Value(0));
   const [badgeRotate] = useState(new Animated.Value(0));
   const [buttonPulse] = useState(new Animated.Value(1));
+  const [exitAnim] = useState(new Animated.Value(0));
 
   useEffect(() => {
     // Start blob pulsing
@@ -82,7 +83,15 @@ export default function LandingScreen() {
   }, []);
 
   const startApp = () => {
-    navigation.navigate('LayoutSelect');
+    Animated.timing(exitAnim, {
+      toValue: 1,
+      duration: 300,
+      useNativeDriver: true,
+    }).start(() => {
+      navigation.navigate('LayoutSelect');
+      // Reset after navigation so it's ready if we come back
+      setTimeout(() => exitAnim.setValue(0), 500);
+    });
   };
 
   return (
@@ -140,6 +149,14 @@ export default function LandingScreen() {
         alignItems: 'center',
         zIndex: 10,
       }}>
+        <Animated.View style={{
+          alignItems: 'center',
+          transform: [
+            { translateY: exitAnim.interpolate({ inputRange: [0, 1], outputRange: [0, -Dimensions.get('window').height] }) },
+            { scale: exitAnim.interpolate({ inputRange: [0, 1], outputRange: [1, 0.8] }) }
+          ],
+          opacity: exitAnim.interpolate({ inputRange: [0, 0.5], outputRange: [1, 0] })
+        }}>
         <Animated.View style={{
           transform: [{ translateY: landingAnim.interpolate({ inputRange: [0,1], outputRange: [50, 0] }) }],
           opacity: landingAnim
@@ -243,6 +260,7 @@ export default function LandingScreen() {
           fontFamily: 'SpaceGrotesk_500Medium',
           fontSize: 12,
         }}>v1.0 • Made for Gen Z</Text>
+        </Animated.View>
       </View>
     </View>
   );

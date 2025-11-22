@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Dimensions, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Dimensions, Image } from 'react-native';
 import { CameraView, useCameraPermissions, CameraType } from 'expo-camera';
 import { Audio } from 'expo-av';
 import { BoothConfig, PhotoData } from '../types';
@@ -98,59 +98,157 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({ config, onComplete
   };
 
   if (!permission || !permission.granted) {
-    return <View style={styles.container}><Text style={{color: 'white'}}>No Camera Access</Text></View>;
+    return (
+      <View style={{ flex: 1, backgroundColor: 'black' }}>
+        <Text style={{ color: 'white' }}>No Camera Access</Text>
+      </View>
+    );
   }
 
   return (
-    <View style={styles.container}>
+    <View style={{ flex: 1, backgroundColor: 'black' }}>
       {/* Flash Overlay */}
-      {flashVisible && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'white', zIndex: 99 }]} />}
+      {flashVisible && (
+        <View style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'white',
+          zIndex: 99
+        }} />
+      )}
 
       {/* Camera View */}
       <CameraView
-        style={styles.camera}
+        style={{ flex: 1 }}
         facing="front"
         ref={cameraRef}
         mirror={config.isMirrored}
         animateShutter={false}
-      >
-        <SafeAreaView style={styles.overlay}>
+      />
+      
+      <SafeAreaView style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        flex: 1,
+        justifyContent: 'space-between'
+      }} pointerEvents="box-none">
+          {/* Grid Lines */}
+          <View style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            opacity: 0.2,
+            zIndex: 1
+          }} pointerEvents="none">
+             <View style={{ position: 'absolute', top: '33%', width: '100%', height: 1, backgroundColor: 'white' }} />
+             <View style={{ position: 'absolute', top: '66%', width: '100%', height: 1, backgroundColor: 'white' }} />
+             <View style={{ position: 'absolute', left: '33%', height: '100%', width: 1, backgroundColor: 'white' }} />
+             <View style={{ position: 'absolute', left: '66%', height: '100%', width: 1, backgroundColor: 'white' }} />
+          </View>
+
           {/* Header */}
-          <View style={styles.header}>
-            <TouchableOpacity onPress={onCancel} style={styles.iconButton}>
-              <Text style={styles.iconText}>✕</Text>
+          <View style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            padding: 20,
+            zIndex: 50
+          }}>
+            <TouchableOpacity 
+              onPress={onCancel} 
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 22,
+                backgroundColor: 'rgba(0,0,0,0.4)',
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: 'rgba(255,255,255,0.3)',
+                zIndex: 100
+              }}
+              hitSlop={{ top: 20, bottom: 20, left: 20, right: 20 }}
+            >
+              <Text style={{
+                color: 'white',
+                fontSize: 20,
+                fontWeight: 'bold'
+              }}>✕</Text>
             </TouchableOpacity>
             
-            <View style={styles.badges}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{photos.length}/{targetCount}</Text>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{
+                paddingHorizontal: 12,
+                paddingVertical: 6,
+                backgroundColor: 'rgba(0,0,0,0.4)',
+                borderRadius: 20,
+                borderWidth: 1,
+                borderColor: 'rgba(255,255,255,0.3)'
+              }}>
+                <Text style={{
+                  color: 'white',
+                  fontWeight: 'bold'
+                }}>{photos.length}/{targetCount}</Text>
               </View>
             </View>
           </View>
 
           {/* Countdown */}
           {count !== null && (
-            <View style={styles.countdownContainer}>
-              <Text style={styles.countdownText}>{count}</Text>
+            <View style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              justifyContent: 'center',
+              alignItems: 'center',
+              zIndex: 10
+            }}>
+              <Text style={{
+                fontSize: 140,
+                color: 'white',
+                fontFamily: 'SpaceGrotesk_700Bold',
+                textShadowColor: 'rgba(0,0,0,0.5)',
+                textShadowOffset: { width: 2, height: 2 },
+                textShadowRadius: 5
+              }}>{count}</Text>
             </View>
           )}
 
-          {/* Grid Lines */}
-          <View style={styles.gridContainer}>
-             <View style={styles.gridLineH} />
-             <View style={styles.gridLineH2} />
-             <View style={styles.gridLineV} />
-             <View style={styles.gridLineV2} />
-          </View>
-
           {/* Footer Controls */}
-          <View style={styles.footer}>
+          <View style={{
+            height: 160,
+            backgroundColor: 'white',
+            borderTopLeftRadius: 30,
+            borderTopRightRadius: 30,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingHorizontal: 30
+          }}>
             {/* Preview Placeholder */}
-            <View style={styles.previewBox}>
+            <View style={{
+              width: 50,
+              height: 65,
+              backgroundColor: '#eee',
+              borderRadius: 4,
+              borderWidth: 2,
+              borderColor: 'black',
+              transform: [{ rotate: '-6deg' }],
+              overflow: 'hidden'
+            }}>
                {photos.length > 0 && (
                  <Image 
                     source={{ uri: photos[photos.length - 1].uri }} 
-                    style={styles.previewImage} 
+                    style={{ width: '100%', height: '100%' }} 
                  />
                )}
             </View>
@@ -159,139 +257,32 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({ config, onComplete
             <TouchableOpacity 
               onPress={startSequence} 
               disabled={isCapturing}
-              style={[styles.shutterOuter, isCapturing && styles.recording]}
+              style={{
+                width: 80,
+                height: 80,
+                borderRadius: 40,
+                borderWidth: 4,
+                borderColor: isCapturing ? '#EF4444' : '#1a1a1a',
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: 'white'
+              }}
             >
-              <View style={[styles.shutterInner, isCapturing && styles.recordingInner]} />
+              <View style={{
+                width: isCapturing ? 40 : 64,
+                height: isCapturing ? 40 : 64,
+                borderRadius: isCapturing ? 4 : 32,
+                backgroundColor: '#EF4444',
+                borderWidth: 2,
+                borderColor: 'white'
+              }} />
             </TouchableOpacity>
 
             {/* Spacer */}
-            <View style={{width: 50}} />
+            <View style={{ width: 50 }} />
           </View>
 
-        </SafeAreaView>
-      </CameraView>
+      </SafeAreaView>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'black',
-  },
-  camera: {
-    flex: 1,
-  },
-  overlay: {
-    flex: 1,
-    justifyContent: 'space-between',
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    padding: 20,
-  },
-  iconButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  iconText: {
-    color: 'white',
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  badges: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  badge: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  badgeText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  countdownContainer: {
-    ...StyleSheet.absoluteFillObject,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 10,
-  },
-  countdownText: {
-    fontSize: 140,
-    color: 'white',
-    fontFamily: 'SpaceGrotesk_700Bold',
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowOffset: { width: 2, height: 2 },
-    textShadowRadius: 5,
-  },
-  footer: {
-    height: 160,
-    backgroundColor: 'white',
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 30,
-  },
-  shutterOuter: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    borderWidth: 4,
-    borderColor: '#1a1a1a',
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'white',
-  },
-  shutterInner: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#EF4444',
-    borderWidth: 2,
-    borderColor: 'white',
-  },
-  recording: {
-    borderColor: '#EF4444',
-  },
-  recordingInner: {
-    width: 40,
-    height: 40,
-    borderRadius: 4, // Square when recording
-  },
-  previewBox: {
-    width: 50,
-    height: 65,
-    backgroundColor: '#eee',
-    borderRadius: 4,
-    borderWidth: 2,
-    borderColor: 'black',
-    transform: [{rotate: '-6deg'}],
-    overflow: 'hidden',
-  },
-  previewImage: {
-    width: '100%',
-    height: '100%',
-  },
-  gridContainer: {
-    ...StyleSheet.absoluteFillObject,
-    opacity: 0.2,
-  },
-  gridLineH: { position: 'absolute', top: '33%', width: '100%', height: 1, backgroundColor: 'white' },
-  gridLineH2: { position: 'absolute', top: '66%', width: '100%', height: 1, backgroundColor: 'white' },
-  gridLineV: { position: 'absolute', left: '33%', height: '100%', width: 1, backgroundColor: 'white' },
-  gridLineV2: { position: 'absolute', left: '66%', height: '100%', width: 1, backgroundColor: 'white' },
-});

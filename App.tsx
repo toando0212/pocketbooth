@@ -46,7 +46,11 @@ export default function App() {
           }}
         >
           <Stack.Screen name="Landing" component={LandingScreen} />
-          <Stack.Screen name="LayoutSelect" component={LayoutSelectScreen} />
+          <Stack.Screen 
+            name="LayoutSelect" 
+            component={LayoutSelectScreen} 
+            options={{ animation: 'slide_from_bottom' }}
+          />
           <Stack.Screen name="Capture" component={CaptureScreen} />
           <Stack.Screen name="Editor" component={EditorScreen} />
           <Stack.Screen name="Result" component={ResultScreen} />
