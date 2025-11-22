@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>PocketBooth</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+            },
+            colors: {
+              'booth-pink': '#FFB7B2',
+              'booth-blue': '#AEC6CF',
+              'booth-cream': '#FDFD96',
+              'booth-green': '#C1E1C1',
+              'booth-dark': '#1a1a1a',
+            },
+            boxShadow: {
+              'neopop': '4px 4px 0px 0px rgba(0,0,0,1)',
+              'neopop-sm': '2px 2px 0px 0px rgba(0,0,0,1)',
+              'neopop-hover': '0px 0px 0px 0px rgba(0,0,0,1)',
+            },
+            animation: {
+              'flash': 'flash 0.2s ease-out forwards',
+              'bounce-slow': 'bounce 3s infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              flash: {
+                '0%': { opacity: '0' },
+                '50%': { opacity: '1' },
+                '100%': { opacity: '0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        overscroll-behavior-y: none;
+        background-color: #f3f4f6;
+      }
+      /* Hide scrollbar */
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; 
+        scrollbar-width: none; 
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "expo-media-library": "https://aistudiocdn.com/expo-media-library@^18.2.0",
+    "react-native-safe-area-context": "https://aistudiocdn.com/react-native-safe-area-context@^5.6.2",
+    "expo-sharing": "https://aistudiocdn.com/expo-sharing@^14.0.7",
+    "expo-status-bar": "https://aistudiocdn.com/expo-status-bar@^3.0.8",
+    "react-native": "https://aistudiocdn.com/react-native@^0.82.1",
+    "expo-camera": "https://aistudiocdn.com/expo-camera@^17.0.9",
+    "expo-av": "https://aistudiocdn.com/expo-av@^16.0.7",
+    "react-native-view-shot": "https://aistudiocdn.com/react-native-view-shot@^4.0.3",
+    "@expo-google-fonts/space-grotesk": "https://aistudiocdn.com/@expo-google-fonts/space-grotesk@^0.4.1",
+    "@expo-google-fonts/inter": "https://aistudiocdn.com/@expo-google-fonts/inter@^0.4.2"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-gray-900 h-screen overflow-hidden font-sans selection:bg-booth-pink selection:text-black">
+    <div id="root" class="h-full w-full max-w-md mx-auto bg-white shadow-2xl overflow-hidden border-x border-gray-200"></div>
+  <script type="module" src="/index.web.tsx"></script>
+</body>
+</html>

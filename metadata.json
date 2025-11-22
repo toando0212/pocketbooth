@@ -1,0 +1,8 @@
+{
+  "name": "PocketBooth",
+  "description": "A Korean-style mobile photobooth experience in your pocket. Capture, edit, and share trendy photo strips instantly.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
