@@ -54,7 +54,10 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({ photos, config, onReta
 
   // Calculate cell size
   const cols = layoutInfo.cols;
-  const cellWidth = (availableWidth - (gap * (cols - 1))) / cols;
+  // Calculate exact width needed for grid, rounding down to prevent sub-pixel wrapping
+  const cellWidth = cols === 2
+    ? Math.floor((availableWidth - gap) / 2)
+    : availableWidth;
   const cellHeight = cellWidth / layoutInfo.aspectRatio;
 
   return (
@@ -98,11 +101,11 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({ photos, config, onReta
       </View>
 
       {/* Main Scroll Area */}
-      <ScrollView 
+      <ScrollView
         contentContainerStyle={{
           paddingVertical: 30,
           alignItems: 'center'
-        }} 
+        }}
         showsVerticalScrollIndicator={false}
       >
 
@@ -121,10 +124,11 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({ photos, config, onReta
 
             <View style={{
               width: '100%',
-              justifyContent: 'center',
               flexDirection: 'row',
               flexWrap: 'wrap',
-              gap: gap
+              justifyContent: layoutInfo.cols === 2 ? 'space-between' : 'flex-start',
+              rowGap: gap,
+              columnGap: layoutInfo.cols === 2 ? 0 : 0
             }}>
               {photos.map((photo) => (
                 <View
